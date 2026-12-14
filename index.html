@@ -349,7 +349,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
   <figure class="tripmap rv">
     <svg viewBox="0 0 360 470" role="img" aria-labelledby="tmT tmD">
       <title id="tmT">추천 코스 여행 지도</title>
-      <desc id="tmD">공원 코스: 파크텔, 나홀로나무, 세계평화의 문, 국립스포츠박물관. 벚꽃을 더 보고 싶다면 석촌호수, 송리단길.</desc>
+      <desc id="tmD">공원 코스: 파크텔, 나홀로나무, 국립스포츠박물관, 세계평화의 문. 벚꽃을 더 보고 싶다면 석촌호수, 송리단길.</desc>
       <defs>
         <pattern id="tmGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#c9b48f" stroke-width=".5" opacity=".35"/></pattern>
         <radialGradient id="tmVig" cx="50%" cy="45%" r="70%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#8a6a3c" stop-opacity=".22"/></radialGradient>
@@ -382,17 +382,17 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
       <g transform="translate(84 172) rotate(-8)"><path d="M0 0 22 8 0 16 5 8Z" fill="#fffdf8" stroke="#867467" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 8H22" stroke="#867467" stroke-width="1"/></g>
       <path d="M26 206 Q50 180 82 178" fill="none" stroke="#867467" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/>
       <!-- 공원 코스 길 -->
-      <path class="tm-route" d="M208 126 C250 128 292 146 286 180 C282 206 232 196 200 218 C178 234 210 262 262 272"/>
+      <path class="tm-route" d="M208 126 C250 128 292 146 286 180 C300 214 292 252 262 272 C262 248 230 224 200 218"/>
       <!-- 벚꽃 연장 길 -->
-      <path class="tm-route tm-ext" d="M262 272 C246 300 200 300 168 318 C150 330 120 316 100 322 M100 322 C96 352 120 380 150 404"/>
+      <path class="tm-route tm-ext" d="M200 218 C200 252 150 290 120 300 C108 306 102 312 100 322 M100 322 C96 352 120 380 150 404"/>
       <!-- 장소 그림 -->
       <!-- 1 파크텔 -->
       <g transform="translate(208 126)"><rect x="-13" y="-30" width="26" height="22" rx="2" fill="#fffdf8" stroke="#3b2e26" stroke-width="1.4"/><path d="M-15-30 0-40 15-30" fill="#d4769a" stroke="#3b2e26" stroke-width="1.4" stroke-linejoin="round"/><path d="M-7-24h4m6 0h4M-7-17h4m6 0h4" stroke="#3b2e26" stroke-width="1.4"/></g>
       <!-- 2 나홀로나무 -->
       <g transform="translate(286 180)"><path d="M-22-4Q0-14 22-4" fill="#b8d3a6" stroke="#7d9c6c" stroke-width="1.2"/><path d="M0-6V-22" stroke="#6b4f3a" stroke-width="3" stroke-linecap="round"/><circle cy="-32" r="13" fill="#7d9c6c"/><circle cx="-7" cy="-27" r="8" fill="#8fb07c"/></g>
-      <!-- 3 평화의 문 -->
+      <!-- 4 평화의 문 -->
       <g transform="translate(200 218)"><path d="M-22-8V-26Q0-40 22-26V-8" fill="none" stroke="#3b2e26" stroke-width="1.6"/><path d="M-26-26Q0-46 26-26" fill="none" stroke="#d4769a" stroke-width="4" stroke-linecap="round"/><path d="M-14-8V-24M14-8V-24" stroke="#3b2e26" stroke-width="1.4"/></g>
-      <!-- 4 스포츠박물관 -->
+      <!-- 3 스포츠박물관 -->
       <g transform="translate(262 272)"><path d="M-16-30 0-40 16-30Z" fill="#f5d67e" stroke="#3b2e26" stroke-width="1.4" stroke-linejoin="round"/><rect x="-16" y="-30" width="32" height="20" fill="#fffdf8" stroke="#3b2e26" stroke-width="1.4"/><path d="M-9-27v14M-3-27v14M3-27v14M9-27v14" stroke="#3b2e26" stroke-width="1.4"/></g>
       <!-- 6 송리단길 -->
       <g transform="translate(150 404)"><rect x="-14" y="-28" width="28" height="18" fill="#fffdf8" stroke="#3b2e26" stroke-width="1.4"/><path d="M-16-28H16L13-36H-13Z" fill="#d4769a" stroke="#3b2e26" stroke-width="1.3" stroke-linejoin="round"/><path d="M-9-28v-8m6 8v-8m6 8v-8m6 8v-8" stroke="#fffdf8" stroke-width="2"/><rect x="-4" y="-20" width="8" height="10" fill="#f5d67e" stroke="#3b2e26" stroke-width="1.2"/></g>
@@ -400,8 +400,8 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
       <g class="tm-pins">
         <g transform="translate(208 126)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">1</text></g>
         <g transform="translate(286 180)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">2</text></g>
-        <g transform="translate(200 218)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">3</text></g>
-        <g transform="translate(262 272)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">4</text></g>
+        <g transform="translate(200 218)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">4</text></g>
+        <g transform="translate(262 272)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">3</text></g>
         <g transform="translate(100 322)"><circle r="9" fill="#d4769a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">5</text></g>
         <g transform="translate(150 404)"><circle r="9" fill="#d4769a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">6</text></g>
       </g>
@@ -409,7 +409,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
       <g class="tm-lbl">
         <text x="186" y="150" text-anchor="end">파크텔 (식장)</text>
         <text x="300" y="206" text-anchor="middle">나홀로나무</text>
-        <text x="172" y="246" text-anchor="middle">세계평화의 문</text>
+        <text x="184" y="224" text-anchor="end">세계평화의 문</text>
         <text x="262" y="296" text-anchor="middle">국립스포츠박물관</text>
         <text x="68" y="382" text-anchor="middle">석촌호수 벚꽃길</text>
         <text x="166" y="410">송리단길</text>
