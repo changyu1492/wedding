@@ -70,8 +70,11 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 .cover .live{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 "Pretendard Variable",sans-serif;color:var(--soft);margin-bottom:6px}
 .cover .live i{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:blink 1.4s infinite}
 .cover h1{margin:0;font:400 46px/1 "Pinyon Script",cursive;color:var(--night);position:relative;z-index:2}
-.arch{position:relative;width:min(300px,76vw);margin:-6px auto 0;aspect-ratio:3/4.1}
+.arch{position:relative;width:min(340px,82vw);margin:-6px auto 0;aspect-ratio:3/4.1}
 .arch img{width:100%;height:100%;object-fit:cover;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;display:block;box-shadow:0 18px 40px rgba(34,64,58,.18)}
+/* 메인 사진 강조: 틀을 넓히고 두 사람 쪽으로 확대 */
+.arch .frame{width:100%;height:100%;overflow:hidden;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;box-shadow:0 18px 40px rgba(34,64,58,.18);transform:translateZ(0)}
+.arch .frame img{border-radius:0;box-shadow:none;transform:scale(1.3) translateY(-5%);transform-origin:52% 76%}
 .arch .beam{position:absolute;inset:0;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;overflow:hidden;pointer-events:none}
 .arch .beam::after{content:"";position:absolute;top:-20%;left:-30%;width:60%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,248,230,.35),transparent);transform:rotate(12deg);animation:glide 7s ease-in-out infinite}
 @keyframes glide{0%,40%{left:-60%}100%{left:120%}}
@@ -89,7 +92,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
   <span class="live"><i></i>NOW ON STAGE</span>
   <h1>The Wedding of</h1>
   <div class="arch">
-    <img src="img/main.jpg" alt="잔디 언덕에서 웃고 있는 신랑 박찬규와 신부 전예은" fetchpriority="high">
+    <div class="frame"><img src="img/main.jpg" alt="잔디 언덕에서 웃고 있는 신랑 박찬규와 신부 전예은" fetchpriority="high"></div>
     <div class="beam"></div>
     <span id="deco"></span>
   </div>
@@ -655,7 +658,7 @@ const stem=(x=40,top=44)=>`<path d="M${x} 118 C${x-2} 96 ${x+3} 72 ${x} ${top}" 
 const flowerSVG=(t,c)=>`<img class="fi" src="img/fl/${TYPES[t]?t:"heart"}-${COLORS[c]?c:"pink"}.webp" alt="" draggable="false">`;
 
 /* 커버·초대 장식 꽃 */
-const decoSet=[["tulip","pink",-14,4,0],["daisy","cream",86,14,-1.2],["pansy","lilac",-16,40,-2],["heart","peach",88,52,-3],["bell","sky",84,78,-1.8],["cosmos","butter",-12,70,-.6]];
+const decoSet=[["tulip","pink",-11,4,0],["daisy","cream",85,14,-1.2],["pansy","lilac",-12,40,-2],["heart","peach",86,52,-3],["bell","sky",83,78,-1.8],["cosmos","butter",-9,70,-.6]];
 
 /* 계좌: 받으면 채움 */
 const accts={g:[{who:"신랑 박찬규",bank:"저축은행",num:"065-20-13-2445646"},{who:"신랑 아버지 박진운",bank:"국민은행",num:"599702-04-291351"},{who:"신랑 어머니 문현숙",bank:"국민은행",num:"634902-04-291351"}],
