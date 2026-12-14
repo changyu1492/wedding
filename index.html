@@ -246,7 +246,9 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 .atab{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--soft);font:600 13px/1 "Pretendard Variable",sans-serif;cursor:pointer}
 .atab[aria-selected=true]{background:var(--night);color:var(--moon);border-color:var(--night)}
 .agrid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 4px 24px;align-content:start}
-.agrid button{border-radius:4px;aspect-ratio:auto;height:auto;padding-top:100%}
+/* 사진이 많을 때 칸이 화면 높이에 눌려 겹치지 않도록: 줄 높이를 내용 크기로 고정 */
+.agrid{grid-auto-rows:max-content}
+.agrid button{border-radius:4px;aspect-ratio:auto;height:0;padding-top:100%;display:block}
 .agrid img{position:absolute;inset:0}
 .alb img,.agrid img{object-position:50% 30%}
 .lb{position:fixed;inset:0;z-index:80;background:rgba(15,25,21,.94);display:grid;place-items:center;padding:20px}
@@ -681,8 +683,10 @@ const tick=()=>{const now=new Date(),ms=Math.max(0,target-now);
 tick();setInterval(tick,1000);
 
 /* 갤러리 */
-const SETS={studio:Array.from({length:20},(_,i)=>["s"+String(i+1).padStart(2,"0"),`스튜디오 사진 ${i+1}`]),
-  park:[["main","잔디 언덕 위 두 사람"],["g1","면사포가 날리는 언덕"],["g2","소나무 아래에서"],["g3","숲속 춤"],["g4","잔디밭 장난"],["g5","커플링"],["g6","언덕 위로 번쩍"],["g7","소나무 숲"],["g8","햇살 숲"]]};
+/* 사진 순서 — 올림픽공원: 언덕 → 숲 → 가까이(한 줄에 3장씩), 스튜디오: 의상별로 묶고 두 사람 → 신부 → 신랑 */
+const ST_ORDER=[1,7, 2,8,9,6,10,11,12, 3,13,4,5, 14,15,16,17,18, 19,20];
+const SETS={studio:ST_ORDER.map((n,i)=>["s"+String(n).padStart(2,"0"),`스튜디오 사진 ${i+1}`]),
+  park:[["main","잔디 언덕 위 두 사람"],["g1","면사포가 날리는 언덕"],["g6","언덕 위로 번쩍"],["g7","소나무 숲"],["g3","숲속 춤"],["g8","햇살 숲"],["g4","잔디밭 장난"],["g2","소나무 아래에서"],["g5","커플링"]]};
 SETS.all=[...SETS.park,...SETS.studio];
 let ph=SETS.all;const alb=$("alb"),album=$("album"),agrid=$("agrid");
 const PREV=["main","s01","g1","s14","g5","s19"];
@@ -877,7 +881,7 @@ const cur=$("curtain");let opened=false;
 const start=()=>{if(opened)return;opened=true;cur.classList.add("open");
   setTimeout(()=>{document.body.classList.add("live-on");both()},RM?0:1000);
   setTimeout(()=>cur.remove(),RM?0:2100);
-  setTimeout(()=>{if(!muted()&&!document.querySelector("dialog[open]"))openDlg("ask")},RM?600:4200)};
+  setTimeout(()=>{if(!muted()&&!document.querySelector("dialog[open]")&&album.hidden&&!lb)openDlg("ask")},RM?600:4200)};
 cur.addEventListener("click",start);cur.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start()}});
 }
 </script>
