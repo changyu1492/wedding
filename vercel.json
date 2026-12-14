@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/package.json", "destination": "/", "permanent": false }
+  ]
+}
