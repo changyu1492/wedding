@@ -303,6 +303,24 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 .wlist .btn{min-height:34px;padding:0 12px;font-size:12px}
 .route{margin-top:18px;border-radius:18px;padding:16px 18px;font-size:14px;line-height:1.85;background:var(--blush);text-align:left}
 .route b{display:block;color:var(--pink);font:700 12px/1.4 "Pretendard Variable",sans-serif;margin-bottom:4px}
+/* 추천 코스 여행 지도 */
+.tripmap{margin:22px 0 0;filter:drop-shadow(0 6px 14px rgba(59,46,38,.16))}
+.tripmap svg{display:block;width:100%;height:auto}
+.tripmap .tm-ttl{font:400 30px "Pinyon Script",cursive;fill:#22403a}
+.tripmap .tm-sub{font:400 17px "Nanum Pen Script",cursive;fill:#867467}
+.tripmap .tm-area{font:400 15px "Nanum Pen Script",cursive;fill:#7d9c6c}
+.tripmap .tm-n{font:700 10px "Pretendard Variable",sans-serif;fill:#22403a}
+.tripmap .tm-num{font:700 11px "Pretendard Variable",sans-serif;fill:#fffdf8;text-anchor:middle}
+.tripmap .tm-lbl text{font:400 18px "Nanum Pen Script",cursive;fill:#3b2e26;paint-order:stroke;stroke:#f6ead2;stroke-width:4px;stroke-linejoin:round}
+.tripmap .tm-stamp{font:700 13px "Pretendard Variable",sans-serif;letter-spacing:3px;fill:#d4769a}
+.tripmap .tm-stamp2{font:500 11px "Pretendard Variable",sans-serif;letter-spacing:1px;fill:#d4769a}
+.tripmap .tm-route{fill:none;stroke:#22403a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:7 7;animation:tmWalk 1.6s linear infinite}
+.tripmap .tm-ext{stroke:#d4769a}
+@keyframes tmWalk{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.tripmap .tm-route{animation:none}}
+.tripmap figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px;color:var(--soft);font:400 13px/1.5 "Pretendard Variable",sans-serif}
+.tripmap .tm-k{display:inline-block;width:18px;margin-right:6px;vertical-align:middle;border-top:2.4px dashed light-dark(#22403a,#a9c3a0)}
+.tripmap .tm-k2{border-top-color:#d4769a}
 </style>
 <section class="band walk" id="walk">
   <span class="act rv">AFTER STAGE</span>
@@ -326,7 +344,79 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
     <li><div><b>롯데월드타워 서울스카이</b><span>석촌호수 옆 123층 전망대. 서울 전경과 야경을 한눈에</span></div><a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8A%A4%EC%B9%B4%EC%9D%B4" target="_blank" rel="noopener">지도</a></li>
     <li><div><b>송리단길</b><span>석촌호수에서 송파나루역까지 이어진 골목. 분위기 좋은 가게가 모여 있어요</span></div><a class="btn" href="https://map.naver.com/p/search/%EC%86%A1%EB%A6%AC%EB%8B%A8%EA%B8%B8" target="_blank" rel="noopener">지도</a></li>
   </ul>
-  <div class="route rv"><b>추천 코스</b>파크텔 → 나홀로나무 → 평화의 문 → 국립스포츠박물관<br>벚꽃 더 보고 싶다면 → 석촌호수 → 송리단길</div>
+  <figure class="tripmap rv">
+    <svg viewBox="0 0 360 470" role="img" aria-labelledby="tmT tmD">
+      <title id="tmT">추천 코스 여행 지도</title>
+      <desc id="tmD">공원 코스: 파크텔, 나홀로나무, 세계평화의 문, 국립스포츠박물관. 벚꽃을 더 보고 싶다면 석촌호수, 송리단길.</desc>
+      <defs>
+        <pattern id="tmGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#c9b48f" stroke-width=".5" opacity=".35"/></pattern>
+        <radialGradient id="tmVig" cx="50%" cy="45%" r="70%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#8a6a3c" stop-opacity=".22"/></radialGradient>
+        <symbol id="tmPin" viewBox="-14 -34 28 36" overflow="visible"><path d="M0 0C-3-9-12-13-12-21a12 12 0 0 1 24 0C12-13 3-9 0 0Z" fill="#d4769a" stroke="#fffdf8" stroke-width="2"/></symbol>
+        <symbol id="tmPetal" viewBox="-5 -5 10 10" overflow="visible"><path d="M0-4C3-4 4 0 0 4C-4 0-3-4 0-4Z" fill="#f2a7c0"/></symbol>
+      </defs>
+      <!-- 종이 -->
+      <path d="M14 18 Q90 8 180 14 T346 16 Q352 120 346 240 T348 452 Q260 462 180 456 T12 454 Q6 340 12 230 T14 18Z" fill="#f6ead2" stroke="#c9b48f" stroke-width="1.5"/>
+      <path d="M14 18 Q90 8 180 14 T346 16 Q352 120 346 240 T348 452 Q260 462 180 456 T12 454 Q6 340 12 230 T14 18Z" fill="url(#tmGrid)"/>
+      <path d="M14 18 Q90 8 180 14 T346 16 Q352 120 346 240 T348 452 Q260 462 180 456 T12 454 Q6 340 12 230 T14 18Z" fill="url(#tmVig)"/>
+      <!-- 제목 -->
+      <text x="180" y="50" text-anchor="middle" class="tm-ttl">Our Spring Trip</text>
+      <text x="180" y="70" text-anchor="middle" class="tm-sub">식 끝나고 한 바퀴, 우리의 추천 코스</text>
+      <!-- 올림픽공원 -->
+      <path d="M150 96 Q200 82 270 92 Q336 104 334 170 Q338 240 318 286 Q290 318 228 312 Q164 314 146 268 Q126 210 134 150 Q138 108 150 96Z" fill="#cfe0c3" stroke="#a9c3a0" stroke-width="2" stroke-dasharray="1 0"/>
+      <text x="322" y="120" text-anchor="end" class="tm-area">올림픽공원</text>
+      <!-- 나무 덤불 장식 -->
+      <g fill="#a9c3a0"><circle cx="168" cy="128" r="7"/><circle cx="177" cy="122" r="6"/><circle cx="318" cy="216" r="6"/><circle cx="310" cy="224" r="5"/><circle cx="160" cy="288" r="6"/></g>
+      <!-- 큰길 -->
+      <path d="M20 112 Q120 104 150 104" fill="none" stroke="#e6d6b8" stroke-width="8" stroke-linecap="round"/>
+      <text x="40" y="100" class="tm-area">올림픽로</text>
+      <!-- 석촌호수 -->
+      <path d="M40 338 Q38 312 66 310 Q96 310 98 330 Q100 350 72 354 Q42 356 40 338Z" fill="#bcd7ea" stroke="#9cc0d8" stroke-width="2"/>
+      <path d="M108 342 Q108 320 132 320 Q158 322 156 342 Q154 362 130 362 Q108 362 108 342Z" fill="#bcd7ea" stroke="#9cc0d8" stroke-width="2"/>
+      <path d="M56 332q6-4 12 0t12 0M118 342q6-4 12 0t12 0" fill="none" stroke="#fffdf8" stroke-width="1.5" stroke-linecap="round"/>
+      <g opacity=".9"><use href="#tmPetal" x="34" y="300" width="10" height="10"/><use href="#tmPetal" x="88" y="364" width="8" height="8"/><use href="#tmPetal" x="160" y="318" width="9" height="9"/><use href="#tmPetal" x="104" y="306" width="7" height="7"/><use href="#tmPetal" x="56" y="366" width="7" height="7"/></g>
+      <!-- 나침반 -->
+      <g transform="translate(56 250)"><circle r="22" fill="#fffdf8" stroke="#c9b48f" stroke-width="1.5"/><path d="M0-18 5 0 0 18-5 0Z" fill="#22403a"/><path d="M0-18 5 0H-5Z" fill="#d4769a"/><text y="-25" text-anchor="middle" class="tm-n">N</text></g>
+      <!-- 비행기 -->
+      <g transform="translate(84 172) rotate(-8)"><path d="M0 0 22 8 0 16 5 8Z" fill="#fffdf8" stroke="#867467" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 8H22" stroke="#867467" stroke-width="1"/></g>
+      <path d="M26 206 Q50 180 82 178" fill="none" stroke="#867467" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <!-- 공원 코스 길 -->
+      <path class="tm-route" d="M208 126 C250 128 292 146 286 180 C282 206 232 196 200 218 C178 234 210 262 262 272"/>
+      <!-- 벚꽃 연장 길 -->
+      <path class="tm-route tm-ext" d="M262 272 C246 300 200 300 168 318 C150 330 120 316 100 322 M100 322 C96 352 120 380 150 404"/>
+      <!-- 장소 그림 -->
+      <!-- 1 파크텔 -->
+      <g transform="translate(208 126)"><rect x="-13" y="-30" width="26" height="22" rx="2" fill="#fffdf8" stroke="#3b2e26" stroke-width="1.4"/><path d="M-15-30 0-40 15-30" fill="#d4769a" stroke="#3b2e26" stroke-width="1.4" stroke-linejoin="round"/><path d="M-7-24h4m6 0h4M-7-17h4m6 0h4" stroke="#3b2e26" stroke-width="1.4"/></g>
+      <!-- 2 나홀로나무 -->
+      <g transform="translate(286 180)"><path d="M-22-4Q0-14 22-4" fill="#b8d3a6" stroke="#7d9c6c" stroke-width="1.2"/><path d="M0-6V-22" stroke="#6b4f3a" stroke-width="3" stroke-linecap="round"/><circle cy="-32" r="13" fill="#7d9c6c"/><circle cx="-7" cy="-27" r="8" fill="#8fb07c"/></g>
+      <!-- 3 평화의 문 -->
+      <g transform="translate(200 218)"><path d="M-22-8V-26Q0-40 22-26V-8" fill="none" stroke="#3b2e26" stroke-width="1.6"/><path d="M-26-26Q0-46 26-26" fill="none" stroke="#d4769a" stroke-width="4" stroke-linecap="round"/><path d="M-14-8V-24M14-8V-24" stroke="#3b2e26" stroke-width="1.4"/></g>
+      <!-- 4 스포츠박물관 -->
+      <g transform="translate(262 272)"><path d="M-16-30 0-40 16-30Z" fill="#f5d67e" stroke="#3b2e26" stroke-width="1.4" stroke-linejoin="round"/><rect x="-16" y="-30" width="32" height="20" fill="#fffdf8" stroke="#3b2e26" stroke-width="1.4"/><path d="M-9-27v14M-3-27v14M3-27v14M9-27v14" stroke="#3b2e26" stroke-width="1.4"/></g>
+      <!-- 6 송리단길 -->
+      <g transform="translate(150 404)"><rect x="-14" y="-28" width="28" height="18" fill="#fffdf8" stroke="#3b2e26" stroke-width="1.4"/><path d="M-16-28H16L13-36H-13Z" fill="#d4769a" stroke="#3b2e26" stroke-width="1.3" stroke-linejoin="round"/><path d="M-9-28v-8m6 8v-8m6 8v-8m6 8v-8" stroke="#fffdf8" stroke-width="2"/><rect x="-4" y="-20" width="8" height="10" fill="#f5d67e" stroke="#3b2e26" stroke-width="1.2"/></g>
+      <!-- 번호 핀 -->
+      <g class="tm-pins">
+        <g transform="translate(208 126)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">1</text></g>
+        <g transform="translate(286 180)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">2</text></g>
+        <g transform="translate(200 218)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">3</text></g>
+        <g transform="translate(262 272)"><circle r="9" fill="#22403a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">4</text></g>
+        <g transform="translate(100 322)"><circle r="9" fill="#d4769a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">5</text></g>
+        <g transform="translate(150 404)"><circle r="9" fill="#d4769a" stroke="#fffdf8" stroke-width="2"/><text y="4" class="tm-num">6</text></g>
+      </g>
+      <!-- 이름표 -->
+      <g class="tm-lbl">
+        <text x="186" y="150" text-anchor="end">파크텔 (식장)</text>
+        <text x="300" y="206" text-anchor="middle">나홀로나무</text>
+        <text x="172" y="246" text-anchor="middle">세계평화의 문</text>
+        <text x="262" y="296" text-anchor="middle">국립스포츠박물관</text>
+        <text x="68" y="382" text-anchor="middle">석촌호수 벚꽃길</text>
+        <text x="166" y="410">송리단길</text>
+      </g>
+      <!-- 출발 스탬프 -->
+      <g transform="translate(296 404) rotate(-10)"><rect x="-38" y="-24" width="76" height="48" rx="6" fill="none" stroke="#d4769a" stroke-width="2" stroke-dasharray="4 3"/><text y="-4" text-anchor="middle" class="tm-stamp">SEOUL</text><text y="14" text-anchor="middle" class="tm-stamp2">2027.04.10</text></g>
+    </svg>
+    <figcaption><span><i class="tm-k"></i>공원 코스 ①→④</span><span><i class="tm-k tm-k2"></i>벚꽃 더 보려면 ⑤→⑥</span></figcaption>
+  </figure>
 </section>
 
 <style>
