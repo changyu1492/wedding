@@ -176,7 +176,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
     <button class="addr rv" id="copyAddr" type="button">서울 송파구 올림픽로 448<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
     <img class="hall rv" src="img/il/hall.webp" alt="" width="440" height="250">
     <div class="navs ui">
-      <a class="btn" href="tmap://search?name=%EC%84%9C%EC%9A%B8%EC%98%AC%EB%A6%BC%ED%94%BD%ED%8C%8C%ED%81%AC%ED%85%94"><i style="background:#ef3f5b"></i>티맵</a>
+      <a class="btn" id="tmapBtn" href="tmap://search?name=%EC%84%9C%EC%9A%B8%EC%98%AC%EB%A6%BC%ED%94%BD%ED%8C%8C%ED%81%AC%ED%85%94"><i style="background:#ef3f5b"></i>티맵</a>
       <a class="btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EC%98%AC%EB%A6%BC%ED%94%BD%ED%8C%8C%ED%81%AC%ED%85%94" target="_blank" rel="noopener"><i style="background:#f7d33b"></i>카카오맵</a>
       <a class="btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%98%AC%EB%A6%BC%ED%94%BD%ED%8C%8C%ED%81%AC%ED%85%94" target="_blank" rel="noopener"><i style="background:#2db400"></i>네이버지도</a>
     </div>
@@ -760,11 +760,13 @@ document.querySelectorAll(".wtab").forEach(b=>b.addEventListener("click",()=>{co
    - 파일을 다 받기 전에 바로 재생(스트리밍), 처음 1.2초 동안 서서히 커짐
    - 휴대폰은 하객이 화면을 한 번 눌러야 소리를 낼 수 있어서, 막을 여는 터치에 맞춰 시작 */
 const bgmBtn=$("bgm");const au=new Audio("audio/bgm.mp3");au.loop=true;au.preload="auto";au.setAttribute("playsinline","");
+/* 아이폰: 화면을 닫을 때 오디오 처리(Web Audio)가 끊기며 '삑' 소리가 나서, 아이폰에서는 기본 재생만 씀 */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let AC=null,master=null,playing=false,want=true;
 const setBtn=()=>{bgmBtn.classList.toggle("on",playing);bgmBtn.classList.toggle("off",!playing);bgmBtn.setAttribute("aria-pressed",playing);bgmBtn.setAttribute("aria-label",playing?"배경음악 끄기":"배경음악 켜기")};
 const fadeTo=(v,t)=>{if(!master)return;const n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(v,n+t)};
 const bgmOn=()=>{playing=true;setBtn();
-  try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C){const ac=new C(),g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(au).connect(g);g.connect(ac.destination);AC=ac;master=g}}
+  try{if(!AC&&!IOS){const C=window.AudioContext||window.webkitAudioContext;if(C){const ac=new C(),g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(au).connect(g);g.connect(ac.destination);AC=ac;master=g}}
     if(AC&&AC.state!=="running")AC.resume().catch(()=>{})}catch(e){}
   fadeTo(.85,1.2);
   const p=au.play();if(p&&p.catch)p.catch(()=>{playing=false;setBtn()})};
@@ -775,6 +777,10 @@ const firstTouch=e=>{if(e.target.closest&&e.target.closest("#bgm"))return;if(wan
 GEST.forEach(t=>document.addEventListener(t,firstTouch,true));
 au.addEventListener("playing",()=>GEST.forEach(t=>document.removeEventListener(t,firstTouch,true)));
 document.addEventListener("visibilitychange",()=>{if(document.hidden){au.pause();if(AC)AC.suspend().catch(()=>{})}else if(playing){if(AC)AC.resume().catch(()=>{});au.play().catch(()=>{})}});
+
+/* 티맵: 앱이 없으면 열리지 않으므로, 잠시 뒤에도 화면이 그대로면 안내 */
+$("tmapBtn").addEventListener("click",()=>{const t=setTimeout(()=>{if(!document.hidden)toast("티맵 앱이 없으면 카카오맵이나 네이버지도를 이용해 주세요")},1600);
+  const stop=()=>clearTimeout(t);document.addEventListener("visibilitychange",stop,{once:true});addEventListener("pagehide",stop,{once:true});addEventListener("blur",stop,{once:true})});
 
 /* 오프닝 */
 const cur=$("curtain");let opened=false;
