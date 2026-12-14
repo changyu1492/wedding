@@ -281,7 +281,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 </style>
 <section class="band inter" id="rsvp-sec">
   <span class="act rv">INTERMISSION</span>
-  <h2 class="scr rv">R.S.V.P</h2>
+  <h2 class="scr rv ko-ttl">참석 여부</h2>
   <p class="lead rv">오실 수 있는지 미리 알려주시면<br>자리와 식사를 넉넉히 준비할게요</p>
   <div class="ticket rv"><p class="lbl">ADMIT ALL · 하객 전원 입장</p><button class="btn pri" id="openRsvp" type="button">참석 의사 전달하기</button></div>
 </section>
@@ -515,6 +515,9 @@ dialog.sheet[open]{animation:sheet .4s cubic-bezier(.2,.8,.2,1)}
 .shd{position:relative;padding:26px 60px 4px 24px}
 .shd small{color:var(--pink);font-size:11px;font-weight:700}
 .shd h3{margin:2px 0 0;font:400 34px/1.2 "Pinyon Script",cursive;color:var(--night)}
+/* 영어 손글씨 대신 한글 제목 */
+.scr.ko-ttl{font:700 30px/1.3 "Gowun Batang",serif;letter-spacing:2px}
+.shd h3.ko-ttl{font:700 26px/1.3 "Gowun Batang",serif;letter-spacing:1px}
 .xbtn{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 .sbd{padding:14px 24px 28px}
 .ask p{margin:0 0 20px;color:var(--soft);line-height:1.7}
@@ -563,7 +566,7 @@ dialog.sheet[open]{animation:sheet .4s cubic-bezier(.2,.8,.2,1)}
 <button class="bgm off" id="bgm" type="button" aria-label="배경음악 켜기" aria-pressed="false"></button>
 
 <dialog class="sheet" id="dlg" aria-labelledby="dlg-t">
-  <div class="shd"><small>INTERMISSION</small><h3 id="dlg-t">R.S.V.P</h3><button class="xbtn" id="dlgX" type="button" aria-label="닫기">×</button></div>
+  <div class="shd"><small>INTERMISSION</small><h3 id="dlg-t" class="ko-ttl">참석 여부</h3><button class="xbtn" id="dlgX" type="button" aria-label="닫기">×</button></div>
   <div class="sbd">
     <div class="ask" id="pAsk">
       <p>찬규 ♥ 예은의 첫 무대에 오실 수 있는지 미리 알려주시면, 자리와 식사를 넉넉히 준비할게요.</p>
