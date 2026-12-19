@@ -234,20 +234,13 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 
 <style>
 .pics{padding:56px 0 72px;text-align:center}
-.board{position:relative;width:min(360px,92vw);aspect-ratio:360/300;margin:0 auto}
-.board .alb{position:absolute;inset:0}
-.board .alb img{filter:saturate(.82) contrast(.96) brightness(1.04) sepia(.08)}
-.board .alb button{position:absolute;width:32%;padding:5px 5px 0!important;background:#fffdf8!important;border-radius:2px!important;aspect-ratio:auto!important;overflow:visible!important;box-shadow:0 5px 14px rgba(60,40,30,.16),0 1px 2px rgba(60,40,30,.1);rotate:var(--r);transition:rotate .3s,scale .3s,z-index 0s}
-.board .alb button:active,.board .alb button:hover{rotate:0deg;scale:1.06;z-index:5}
-.board .alb button::before{content:"";position:absolute;left:30%;top:-8px;width:40%;height:15px;background:var(--tape);rotate:var(--tr,-3deg);box-shadow:0 1px 1px rgba(0,0,0,.05);z-index:1}
-.alb button img{aspect-ratio:1;height:auto!important}
-.board .cap{display:block;height:26px;font:400 15px/26px "Nanum Pen Script",cursive;color:#5b4a3e;white-space:nowrap}
-.board .alb button:nth-child(1){left:1%;top:5%;--r:-5deg;--tape:rgba(244,214,222,.85);--tr:3deg}
-.board .alb button:nth-child(2){left:34.5%;top:0%;--r:3deg;--tape:rgba(236,226,196,.85);--tr:-3deg}
-.board .alb button:nth-child(3){left:67%;top:7%;--r:-3deg;--tape:rgba(206,226,212,.85);--tr:3deg}
-.board .alb button:nth-child(4){left:2.5%;top:51%;--r:4deg;--tape:rgba(236,226,196,.85);--tr:-3deg}
-.board .alb button:nth-child(5){left:35%;top:46%;--r:-4deg;--tape:rgba(244,214,222,.85);--tr:3deg}
-.board .alb button:nth-child(6){left:66%;top:53%;--r:3deg;--tape:rgba(206,226,212,.85);--tr:-3deg}
+.reel{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.reel .alb{display:flex;gap:10px;width:max-content;animation:reel 42s linear infinite}
+.reel:active .alb,.reel:hover .alb{animation-play-state:paused}
+.reel .alb button{flex:0 0 auto;width:min(150px,40vw);aspect-ratio:3/4!important;border-radius:6px}
+.reel .alb img{filter:saturate(.85) contrast(.97) brightness(1.03) sepia(.06)}
+@keyframes reel{to{transform:translateX(calc(-50% - 5px))}}
+@media (prefers-reduced-motion:reduce){.reel{overflow-x:auto}.reel .alb{animation:none}}
 .alb button,.agrid button{padding:0;border:0;background:var(--line);aspect-ratio:1;overflow:hidden;border-radius:10px;cursor:zoom-in;position:relative}
 .alb img,.agrid img{width:100%;height:100%;object-fit:cover;display:block}
 .alb .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(34,64,58,.55);color:#fff;font:600 15px/1 "Pretendard Variable",sans-serif}
@@ -280,7 +273,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
   <span class="act rv">ACT Ⅴ</span>
   <h2 class="scr rv">Our Moments</h2>
   <p class="rv" style="margin:0 0 18px;color:var(--soft);font-size:14px">사진을 누르면 크게 볼 수 있어요</p>
-  <div class="board rv"><div class="alb" id="alb"></div></div>
+  <div class="reel rv"><div class="alb" id="alb"></div></div>
   <button class="btn albAll" id="albAll" type="button">앨범 전체 보기</button>
   <div class="album" id="album" hidden role="dialog" aria-modal="true" aria-label="사진 앨범"><div class="ahd"><b>Our Moments</b><button class="x" type="button" id="albX" aria-label="앨범 닫기">×</button></div><div class="atabs ui" role="tablist"></div><div class="agrid" id="agrid"></div></div>
 </section>
@@ -727,12 +720,13 @@ const SETS={studio:ST_ORDER.map((n,i)=>["s"+String(n).padStart(2,"0"),`스튜디
   park:[["main","잔디 언덕 위 두 사람"],["g1","면사포가 날리는 언덕"],["g6","언덕 위로 번쩍"],["g7","소나무 숲"],["g4","잔디밭 장난"],["g5","커플링"]]};
 SETS.all=[...SETS.park,...SETS.studio];
 let ph=SETS.all;const alb=$("alb"),album=$("album"),agrid=$("agrid");
-/* 폴라로이드 보드 6장: 공원·스튜디오를 번갈아(위 공원-스튜디오-공원 / 아래 스튜디오-공원-스튜디오) */
+/* 대표사진 6장: 공원·스튜디오를 번갈아, 엔딩 크레딧처럼 천천히 흘러간다 */
 const PREV=["g4","s12","main","s16","g5","s22"];
-const PCAP={g4:"잔디 위 피크닉",s12:"면사포 아래 우리",main:"언덕 위 봄날",s16:"오늘의 신부",g5:"반짝, 커플링",s22:"설레는 순간"};
 const PPOS={main:"50% 78%",s22:"50% 12%",g4:"50% 70%",g5:"50% 35%"};
 const thumb=(p,i)=>`<button type="button" data-i="${i}" aria-label="${p[1]} 크게 보기"><img src="img/${p[0]}.jpg" alt="" loading="lazy"></button>`;
-alb.innerHTML=PREV.map(k=>{const i=SETS.all.findIndex(p=>p[0]===k);return thumb(SETS.all[i],i).replace("<img ",PPOS[k]?`<img style="object-position:${PPOS[k]}" `:"<img ").replace("</button>",`<span class="cap">${PCAP[k]||""}</span></button>`)}).join("");
+alb.innerHTML=PREV.map(k=>{const i=SETS.all.findIndex(p=>p[0]===k);return thumb(SETS.all[i],i).replace("<img ",PPOS[k]?`<img style="object-position:${PPOS[k]}" `:"<img ").replace(' loading="lazy"','')}).join("");
+/* 끊김 없이 이어지도록 같은 6장을 한 번 더 이어 붙인다 */
+alb.insertAdjacentHTML("beforeend",alb.innerHTML.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" '));
 $("albAll").textContent=`앨범 전체 보기 · ${SETS.all.length}장`;
 alb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;openLB(SETS.all,+b.dataset.i)});
 const ATABS=[["all","전체"],["studio","스튜디오"],["park","올림픽공원"]];let aset="all";
