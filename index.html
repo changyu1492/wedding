@@ -221,7 +221,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
   <h2 class="scr rv">The Headliners</h2>
   <div class="pcards">
     <article class="pc rv"><div class="ph g" role="img" aria-label="신랑 박찬규"></div><span class="el w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></svg>바다</span><small>박진운 · 문현숙의 장남</small><h3>박찬규</h3>
-      <ul><li># 테토가 되고픈 에겐남</li><li># 바다처럼 넓은 ENTP</li><li># 운동 취미만 만 개</li></ul><p>축가 맹연습 중인<br>신부만의 다정한 헤드라이너</p></article>
+      <ul><li># 장난 만렙 둘째</li><li># 바다처럼 넓은 ENTP</li><li># 운동 취미만 만 개</li></ul><p>축가 맹연습 중인<br>신부만의 다정한 헤드라이너</p></article>
     <article class="pc rv"><div class="ph b" role="img" aria-label="신부 전예은"></div><span class="el f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><circle cx="7.5" cy="10.5" r="3.2"/><circle cx="16.5" cy="10.5" r="3.2"/><circle cx="9.3" cy="15" r="3.2"/><circle cx="14.7" cy="15" r="3.2"/></svg>꽃나무</span><small>전재범 · 남윤정의 장녀</small><h3>전예은</h3>
       <ul><li># 듬직한 K-장녀 누나</li><li># 꽃처럼 다정한 ENFJ</li><li># 취미는 발레</li></ul><p>이제는 신랑만의<br>든든한 메인 스테이지</p></article>
   </div>
@@ -254,6 +254,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 .agrid button{border-radius:4px;aspect-ratio:auto;height:0;padding-top:100%;display:block}
 .agrid img{position:absolute;inset:0}
 .alb img,.agrid img{object-position:50% 30%}
+.alb button:first-child img{object-position:50% 8%}
 .lb{position:fixed;inset:0;z-index:80;background:rgba(15,25,21,.94);display:grid;place-items:center;padding:20px}
 .lb img{max-width:100%;max-height:82dvh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .lb .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
@@ -715,7 +716,7 @@ const SETS={studio:ST_ORDER.map((n,i)=>["s"+String(n).padStart(2,"0"),`스튜디
   park:[["main","잔디 언덕 위 두 사람"],["g1","면사포가 날리는 언덕"],["g6","언덕 위로 번쩍"],["g7","소나무 숲"],["g4","잔디밭 장난"],["g5","커플링"]]};
 SETS.all=[...SETS.park,...SETS.studio];
 let ph=SETS.all;const alb=$("alb"),album=$("album"),agrid=$("agrid");
-const PREV=["main","s01","g1","s16","g5","s19"];
+const PREV=["s22","s12","s17","s16","s10","s01"];
 const thumb=(p,i)=>`<button type="button" data-i="${i}" aria-label="${p[1]} 크게 보기"><img src="img/${p[0]}.jpg" alt="" loading="lazy"></button>`;
 alb.innerHTML=PREV.map(k=>{const i=SETS.all.findIndex(p=>p[0]===k);return thumb(SETS.all[i],i)}).join("");
 alb.lastElementChild.insertAdjacentHTML("beforeend",`<span class="more">+${SETS.all.length-PREV.length+1}</span>`);alb.lastElementChild.dataset.more="1";
