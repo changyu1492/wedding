@@ -267,6 +267,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 .agrid img{position:absolute;inset:0}
 .alb img,.agrid img{object-position:50% 30%}
 .alb button:first-child img{object-position:50% 12%}
+.alb button:nth-child(5) img{object-position:50% 80%}
 .lb{position:fixed;inset:0;z-index:80;background:rgba(15,25,21,.94);display:grid;place-items:center;padding:20px}
 .lb img{max-width:100%;max-height:82dvh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .lb .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
@@ -722,13 +723,13 @@ tick();setInterval(tick,1000);
 
 /* 갤러리 */
 /* 사진 순서 — 올림픽공원: 언덕 → 숲 → 가까이(한 줄에 3장씩), 스튜디오: 의상별로 묶고 두 사람 → 신부 → 신랑 */
-/* 스튜디오 12장: 두 사람 2줄 + [신부 · 두 사람 · 신랑] 2줄 */
-const ST_ORDER=[1,21,12, 10,22,5, 16,13,19, 17,11,20];
+/* 스튜디오 12장: 1줄 두 사람(검정 수트) · 2줄 [신부·둘·신랑](검정 수트) · 3줄 [신부·둘·신랑](초록 수트·같은 부케) · 4줄 회색 수트·야외 */
+const ST_ORDER=[12,21,22, 17,10,19, 16,1,20, 13,11,5];
 const SETS={studio:ST_ORDER.map((n,i)=>["s"+String(n).padStart(2,"0"),`스튜디오 사진 ${i+1}`]),
   park:[["main","잔디 언덕 위 두 사람"],["g1","면사포가 날리는 언덕"],["g6","언덕 위로 번쩍"],["g7","소나무 숲"],["g4","잔디밭 장난"],["g5","커플링"]]};
 SETS.all=[...SETS.park,...SETS.studio];
 let ph=SETS.all;const alb=$("alb"),album=$("album"),agrid=$("agrid");
-const PREV=["s22","s12","s17","s16","s10","s01"];
+const PREV=["s22","s12","s17","s16","s21","s01"];
 const thumb=(p,i)=>`<button type="button" data-i="${i}" aria-label="${p[1]} 크게 보기"><img src="img/${p[0]}.jpg" alt="" loading="lazy"></button>`;
 alb.innerHTML=PREV.map(k=>{const i=SETS.all.findIndex(p=>p[0]===k);return thumb(SETS.all[i],i)}).join("");
 $("albAll").textContent=`앨범 전체 보기 · ${SETS.all.length}장`;
