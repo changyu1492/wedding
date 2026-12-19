@@ -237,6 +237,7 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 .tree{position:relative;width:min(360px,92vw);aspect-ratio:360/420;margin:0 auto}
 .treeArt{position:absolute;inset:0;width:100%;height:100%}
 .tree .alb{position:absolute;inset:0}
+.tree .alb img{filter:saturate(.82) contrast(.96) brightness(1.04) sepia(.08)}
 .tree .alb button{position:absolute;width:21%;padding:4px 4px 14px!important;background:#fffdf8!important;border-radius:2px!important;aspect-ratio:auto!important;overflow:visible!important;box-shadow:0 4px 10px rgba(60,40,30,.18);transform-origin:50% -10px;rotate:var(--r);animation:sway 5s ease-in-out infinite}
 .alb button::before{content:"";position:absolute;left:50%;top:-6px;width:7px;height:14px;margin-left:-3.5px;border-radius:2px;background:#c49a74;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
 .alb button img{aspect-ratio:1;height:auto!important}
@@ -266,8 +267,6 @@ body{background:light-dark(#e8e1d5,#101714);color:var(--ink);font:16px/1.85 "Gow
 .agrid button{border-radius:4px;aspect-ratio:auto;height:0;padding-top:100%;display:block}
 .agrid img{position:absolute;inset:0}
 .alb img,.agrid img{object-position:50% 30%}
-.alb button:first-child img{object-position:50% 12%}
-.alb button:nth-child(5) img{object-position:50% 80%}
 .lb{position:fixed;inset:0;z-index:80;background:rgba(15,25,21,.94);display:grid;place-items:center;padding:20px}
 .lb img{max-width:100%;max-height:82dvh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .lb .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
@@ -729,9 +728,11 @@ const SETS={studio:ST_ORDER.map((n,i)=>["s"+String(n).padStart(2,"0"),`스튜디
   park:[["main","잔디 언덕 위 두 사람"],["g1","면사포가 날리는 언덕"],["g6","언덕 위로 번쩍"],["g7","소나무 숲"],["g4","잔디밭 장난"],["g5","커플링"]]};
 SETS.all=[...SETS.park,...SETS.studio];
 let ph=SETS.all;const alb=$("alb"),album=$("album"),agrid=$("agrid");
-const PREV=["s22","s12","s17","s16","s21","s01"];
+/* 나무에 거는 6장: 공원·스튜디오를 번갈아(위 공원-스튜디오-공원 / 아래 스튜디오-공원-스튜디오) */
+const PREV=["g4","s12","main","s16","g5","s22"];
+const PPOS={main:"50% 78%",s22:"50% 12%",g4:"50% 70%",g5:"50% 35%"};
 const thumb=(p,i)=>`<button type="button" data-i="${i}" aria-label="${p[1]} 크게 보기"><img src="img/${p[0]}.jpg" alt="" loading="lazy"></button>`;
-alb.innerHTML=PREV.map(k=>{const i=SETS.all.findIndex(p=>p[0]===k);return thumb(SETS.all[i],i)}).join("");
+alb.innerHTML=PREV.map(k=>{const i=SETS.all.findIndex(p=>p[0]===k);return thumb(SETS.all[i],i).replace("<img ",PPOS[k]?`<img style="object-position:${PPOS[k]}" `:"<img ")}).join("");
 $("albAll").textContent=`앨범 전체 보기 · ${SETS.all.length}장`;
 alb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;openLB(SETS.all,+b.dataset.i)});
 const ATABS=[["all","전체"],["studio","스튜디오"],["park","올림픽공원"]];let aset="all";
